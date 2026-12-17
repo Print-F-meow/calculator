@@ -91,6 +91,14 @@
       background: #0369a1;
     }
 
+    .sub-btn {
+      background: #0d9488;
+    }
+
+    .sub-btn:hover {
+      background: #0f766e;
+    }
+
     .result-box {
       padding: 14px 16px;
       background: #f8fafc;
@@ -127,6 +135,7 @@
 
     <div class="buttons">
       <button class="op-btn" id="addBtn">+ 加法</button>
+      <button class="op-btn sub-btn" id="subBtn">- 减法</button>
     </div>
 
     <div class="result-box" id="resultBox">等待计算...</div>
@@ -136,6 +145,7 @@
     const numAInput = document.getElementById("numA");
     const numBInput = document.getElementById("numB");
     const addBtn = document.getElementById("addBtn");
+    const subBtn = document.getElementById("subBtn");
     const resultBox = document.getElementById("resultBox");
 
     function parseInputs() {
@@ -160,11 +170,14 @@
       resultBox.textContent = text;
     }
 
-    addBtn.addEventListener("click", () => {
+    function runOperation(symbol, compute) {
       const nums = parseInputs();
       if (!nums) return;
-      showResult(`${nums.a} + ${nums.b} = ${nums.a + nums.b}`);
-    });
+      showResult(`${nums.a} ${symbol} ${nums.b} = ${compute(nums.a, nums.b)}`);
+    }
+
+    addBtn.addEventListener("click", () => runOperation("+", (a, b) => a + b));
+    subBtn.addEventListener("click", () => runOperation("-", (a, b) => a - b));
   </script>
 </body>
 </html>
