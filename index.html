@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简易整数计算器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #ecfeff 0%, #f8fafc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 56px 16px;
+      color: #0f172a;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 28px 24px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 22px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #0284c7;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      margin-bottom: 20px;
+    }
+
+    .op-btn {
+      flex: 1;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .op-btn:hover {
+      background: #0369a1;
+    }
+
+    .result-box {
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 16px;
+      color: #1e293b;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+    }
+
+    .result-box.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>简易整数计算器</h1>
+    <p class="subtitle">输入两个整数（支持正负整数），点击按钮计算</p>
+
+    <div class="field">
+      <label for="numA">第一个整数</label>
+      <input id="numA" type="text" placeholder="例如：12" />
+    </div>
+
+    <div class="field">
+      <label for="numB">第二个整数</label>
+      <input id="numB" type="text" placeholder="例如：8" />
+    </div>
+
+    <div class="buttons">
+      <button class="op-btn" id="addBtn">+ 加法</button>
+    </div>
+
+    <div class="result-box" id="resultBox">等待计算...</div>
+  </div>
+
+  <script>
+    const numAInput = document.getElementById("numA");
+    const numBInput = document.getElementById("numB");
+    const addBtn = document.getElementById("addBtn");
+    const resultBox = document.getElementById("resultBox");
+
+    function parseInputs() {
+      const rawA = numAInput.value.trim();
+      const rawB = numBInput.value.trim();
+      const intPattern = /^-?\d+$/;
+
+      if (!intPattern.test(rawA) || !intPattern.test(rawB)) {
+        resultBox.className = "result-box error";
+        resultBox.textContent = "请输入有效的整数（不能包含小数或字母）";
+        return null;
+      }
+
+      return {
+        a: parseInt(rawA, 10),
+        b: parseInt(rawB, 10),
+      };
+    }
+
+    function showResult(text) {
+      resultBox.className = "result-box";
+      resultBox.textContent = text;
+    }
+
+    addBtn.addEventListener("click", () => {
+      const nums = parseInputs();
+      if (!nums) return;
+      showResult(`${nums.a} + ${nums.b} = ${nums.a + nums.b}`);
+    });
+  </script>
+</body>
+</html>
